@@ -712,6 +712,14 @@ class FilesTests: XCTestCase {
         }
     }
 
+    func testNameExcludingExtensionWithMultipleDots() {
+        performTest {
+            let file = try folder.createFile(named: "archive.tar.gz")
+            XCTAssertEqual(file.nameExcludingExtension, "archive.tar")
+            XCTAssertEqual(file.extension, "gz")
+        }
+    }
+
     func testNameExcludingExtensionWithoutExtension() {
         performTest {
             let file = try folder.createFile(named: "File")
@@ -924,6 +932,7 @@ class FilesTests: XCTestCase {
         ("testAccessingHomeFolder", testAccessingHomeFolder),
         ("testAccessingCurrentWorkingDirectory", testAccessingCurrentWorkingDirectory),
         ("testNameExcludingExtensionWithLongFileName", testNameExcludingExtensionWithLongFileName),
+        ("testNameExcludingExtensionWithMultipleDots", testNameExcludingExtensionWithMultipleDots),
         ("testRelativePaths", testRelativePaths),
         ("testRelativePathIsAbsolutePathForNonParent", testRelativePathIsAbsolutePathForNonParent),
         ("testCreateFileIfNeeded", testCreateFileIfNeeded),
